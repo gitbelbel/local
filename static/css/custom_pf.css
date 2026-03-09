@@ -1,0 +1,97 @@
+.ui-menu-list {
+    padding: 0px;
+}
+
+.ui-menu {
+    padding: 0px;}
+
+.ui-menu {
+    padding: 0px !important;
+}
+
+
+
+.ui-menu-parent{
+    padding: 0px !important;
+}
+
+.ui-menu-child{
+    padding: 0px !important;
+}
+
+.ui-menubar  .ui-menuitem-link{
+    padding: 0 !important;;
+}
+
+/* ___________________ */
+
+
+.ui-panel-titlebar     {
+    color: #09F!important;
+    padding: 0 !important;;
+}
+.ui-panel-content     {
+    padding: 0 !important;;
+}
+.ui-widget-content     {
+    padding: 1px !important;;
+}
+/*
+ui-panel-content ui-widget-content"
+ui-panel ui-widget ui-widget-content ui-corner-all
+ui-panel-titlebar ui-widget-header ui-helper-clearfix ui-corner-all
+ui-widget-content ui-datatable-odd ui-datatable-selectable hilight ui-state-highlight
+
+ui-menuitem ui-widget ui-corner-all ui-state-hover
+
+ui-menu ui-menu-dynamic ui-widget ui-widget-content ui-corner-all ui-helper-clearfix ui-shadow
+*/
+/* ___________________ */
+
+.ui-state-highlight, .ui-widget-content .ui-state-highlight, .ui-widget-header .ui-state-highlight     {
+    text-shadow: none   ;
+}
+/* ___________________ */
+
+.ui-button-text ui-c   {
+    padding: 0px !important;
+    color: #A0E!important;
+}
+
+.ui-widget  {
+}
+
+.ui-menuitem-text span {
+    color: #CE0333!important;
+}
+
+.ui-menuitem-link {
+    padding: 0px !important;
+}
+
+.iconBouton {
+    padding: 0px !important;
+    /*background: #69c;*/
+}
+
+
+.ui-paginator-pages {
+    padding: 0px !important;
+    background: #69c;
+    color: #A0E;
+}
+
+/*ui-paginator-page ui-state-default ui-state-active ui-corner-all ui-state-active*/
+.ui-paginator-page {
+    padding: 2px !important;
+}
+
+
+.ui-datatable-odd
+{
+    background-color: white;
+}
+.ui-datatable-even
+{
+    background-color: #dfeffe;
+}

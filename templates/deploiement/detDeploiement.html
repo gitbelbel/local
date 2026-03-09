@@ -1,0 +1,45 @@
+
+{% extends 'nav/main.html' %}
+{% block content %}
+{% load static %}
+
+
+<!-- TITRE -->
+<nav class="navbar navbar-expand-lg  navbar-light bg-info">
+  <div class="col-sm-4">
+    Détail equipement:
+  </div>
+   
+</nav>
+
+<hr>
+<!-- DEBUT CONTAINER PPAL -->
+<div class="container-xl" style="background-color: rgba(243, 243, 239, 0.267);">
+    
+      <table class="table table-striped table-bordered table-hover">
+        <thead>
+     <tbody>
+      <tr><th>Agence:</th>        <td>{{my_equip.agence.name}}</td>      </tr>  
+      <tr><th>Sous famille:</th>        <td>{{my_equip.article.sfamille.name}}</td>      </tr>  
+      <tr><th>Article:</th>        <td>{{my_equip.article.name}}</td>      </tr>  
+      <tr> <th>Code à barres:</th>       <td>{{my_equip.cab}}</td>  </tr>  
+      <tr><th>Numéro de sèrie:</th>        <td>{{my_equip.nserie}}</td>      </tr>  
+      <tr><th>Date d'affectation:</th>      <td>{{my_equip.date_affectation}}</td>      </tr>
+      <tr><th>Photo article:</th>      <td>  <img src="{% static 'images/photo_materiel/' %}{{my_equip.article.lienphoto }} "  height="100px" width="100px">  </td></tr>
+
+    </tbody>
+    </table>
+    <div class="col-sm-4">
+      <form action="{% url 'modequipement' equip_id %}" class="form-inline my-2 my-lg-0" method="POST">
+          <button class="btn btn-outline-info my-2 my-sm-0" type="submit">Modifier</button>
+          <button class="btn btn-outline-danger my-2 my-sm-0" type="submit">Supprimer</button>
+    </form>
+  <div>
+   <a href="{% url 'modequipement' equip_id %}"><i class="fas fa-edit" ></i>
+   <br>
+    <a href="{% url 'supequipement' equip_id %}"><i class="fas fa-trash-alt" onclick="if (!confirm('Conformer cette suppression?')) { return false;}"></i></a>
+   </div>
+    </div>
+</div>
+{% endblock %}
+

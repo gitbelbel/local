@@ -1,0 +1,96 @@
+{% extends 'nav/main.html' %}
+
+{% block content %}
+
+<!-- TITRE -->
+<br>
+<div class="container">
+<div class="row">
+  <div class="col-sm-6">
+    <h3 class="text text-primary"> {{nb_deploiement}} Déploiements</h3>
+  </div>
+
+  <div class="col-sm-1">
+    <form action="" method="POST">
+      {% csrf_token %}
+      <input type="hidden" name="type_deploim"    value="Encours"                    id="action"> 
+      <button type="submit" class="btn btn-danger">Encous</button>
+    </form>
+  </div>
+  <div class="col-sm-1">
+    <form action="" method="POST">
+      {% csrf_token %}
+      <input type="hidden" name="type_deploim"    value="acheve"                    id="action"> 
+      <button type="submit" class="btn btn-success">Achevés</button>
+    </form>   
+  </div>
+  <div class="col-sm-2" style="background-color: rgba(187, 180, 180, 0);">
+    <a href="{% url 'addDeploiement'  %}" class="btn btn-primary">Ajouter</a>
+  </div>  
+
+</div>
+</div>
+
+<hr>
+
+
+<!-- DEBUT CONTAINER PPAL -->
+<div class="container-xl" style="background-color: rgba(243, 243, 239, 0.267);">
+<table class="table table-striped table-bordered table-hover">
+       <thead class="titre-entete-table">
+                 <tr>
+                        <th class="num_ordre">No</th>
+                        <th>Détail</th>    
+                        <th>Etat</th>      
+                        <th>Date dep</th>                        
+
+                        <th>Déploiement</th>
+                        <th>Nouveaute</th>                        
+                        <th>Nb d'agences</th>
+                        
+                        <th>Ag Concernées</th>
+                        <th>Depl/Annul</th>
+
+                        <th>Edit</th>
+                        <th>Delete</th>
+
+                        <th>Tot</th>
+                        <th>De</th>
+                        <th>Reste</th>
+                    </tr>
+				</thead>
+
+            <tbody>
+            {% for my_dep in deploiements %}
+               <tr>
+                    <td class="num_ordre">{{ forloop.counter }}</td>
+                    <td><a href="{% url 'detDeploiement'  my_dep.id %}" ><i class="fas fa-align-justify"></i> </a>   </td>
+                    
+                    {% if my_dep.valide %}
+                    <td class="bg-success">Achevé </td>
+                    {% else%}
+                    <td class = "bg-danger" style="background-color: chocolate;">En cours </td>
+                    {% endif%}
+                    <td> {{my_dep.datedep|date:"d-m-Y"}} </td>
+                    <td>{{my_dep.name}} </td>
+                    <td>{{my_dep.nouveaute}} </td>
+                    <td> {{my_dep.nb_agence}} </td>
+
+                    <td><a href="{% url 'agenceconcerne' my_dep.id %}" >Concernées</td>
+                    <td><a href="{% url 'deployerannuler' my_dep.id  %}" >Déploye/Annuler </td>
+
+                    <td><a href="{% url 'modDeploiement' my_dep.id  %}" ><i class="fas fa-edit"></i> </a></a>   </td>
+                    <td><a href="{% url 'supDeploiement'  my_dep.id %}" ><i class="fas fa-trash-alt"></i> </a>   </td>
+
+
+                    <th>Tot</th>
+                    <th>De</th>
+                    <th>Reste</th>
+                </tr>
+            {% endfor  %}
+            </tbody>
+</table>
+</div>
+
+
+{% endblock %}

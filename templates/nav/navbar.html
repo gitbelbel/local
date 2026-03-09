@@ -1,0 +1,204 @@
+{% load static %}
+<nav class="navbar navbar-expand-sm navbar-dark bg-success " >
+<div class="container">
+
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <a class="navbar-brand text-warning" href="{% url 'home' %}">UBUNTU SUPPORT ABB</a>
+
+    <span class="fa-stack fa-2x">  
+      <i class="fab fa-twitter fa-stack-1x fa-inverse"></i>
+    </span>
+
+
+
+
+
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'instance' %}">Instances</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'deploiement' %}">Déploiements</a>
+        </li>
+          <a class="nav-link" href="{% url 'boards' %}">Discussions</a>
+        </li>
+         </li>
+        </li>
+        <a class="nav-link" href="{% url 'rectif' %}">Rectifs</a>
+      </li>  
+
+
+         <!-- Agences-->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="userMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            Agences
+          </a>
+          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userMenu">
+            <a class="dropdown-item" href="{%url 'article'%}">Agences</a>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item" href="{%url 'encours'%}">Axes</a>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item" href="{%url 'encours'%}">Groupement</a>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item" href="{%url 'equipementSupprime'%}">Etab</a>            
+          </div>
+			  </li>
+      
+         <!-- Equipements-->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="userMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            Equipements
+          </a>
+          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userMenu">
+            <a class="dropdown-item" href="{%url 'article'%}">Articles</a>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item" href="{%url 'encours'%}">Sous familles articles</a>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item" href="{%url 'encours'%}">Sous familles articles</a>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item" href="{%url 'equipementSupprime'%}">Equipements supprimés </a>            
+          </div>
+			  </li>
+
+
+         <!-- Divers-->
+         <li class="nav-item dropdown">
+
+          <a class="nav-link dropdown-toggle" href="#" id="userMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            Collaborateurs
+          </a>
+          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userMenu">
+ 
+            <a class="dropdown-item" href="{%url 'encours'%}">Flotte Tel</a>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item" href="{% url 'encours' %}">ND Lignes</a>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item" href="{%url 'personnel'%}">Collaborateurs</a>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item" href="{%url 'fonction'%}">Fonction </a>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item" href="{%url 'statPersonnel'%}">Statistique </a>
+               
+          </div>
+	
+
+
+      </ul>
+
+
+
+
+    </div>
+
+    <!-- Tableaux de bord -->
+    <div class="collapse navbar-collapse" id="mainMenu">
+		  <ul class="navbar-nav ml-auto">
+			<li class="nav-item dropdown">
+			  <a class="nav-link dropdown-toggle" href="#" id="userMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+			    <span></span>T.Bord</span>
+			  </a>
+			  <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userMenu">
+
+				<a class="dropdown-item" href="{% url 'tabBordAgence' %}">Tableau de bord 'Agences'</a>
+				<div class="dropdown-divider"></div>
+
+				<a class="dropdown-item" href="{% url 'tabBordEquipement' %}">Tableau de bord 'Equipements'</a>
+
+				<div class="dropdown-divider"></div>
+
+				<a class="dropdown-item" href="{% url 'tabBordDeploiement' %}">Tableau de bord 'Instances et 'Déploiements'</a>
+
+	
+			  </div>
+			</li>
+		  </ul>
+
+    </div>
+
+
+    <!-- Testo -->
+    <div class="collapse navbar-collapse" id="mainMenu">
+		  <ul class="navbar-nav ml-auto">
+			<li class="nav-item dropdown">
+			  <a class="nav-link dropdown-toggle" href="#" id="userMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+			    <span></span>Test</span>
+			  </a>
+			  <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userMenu">
+
+				<a class="dropdown-item" href="{% url 'testChart' %}">Testo Chart'</a>
+				<div class="dropdown-divider"></div>
+
+				<a class="dropdown-item" href="{% url 'pie_chart' %}">Pie-Chart</a>
+
+				<div class="dropdown-divider"></div>
+
+				<a class="dropdown-item" href="{% url 'population-chart' %}">Population Chart</a>
+        <div class="dropdown-divider"></div>
+				<a class="dropdown-item" href="{% url 'home2' %}">Home2</a>
+        <div class="dropdown-divider"></div>
+				<a class="dropdown-item" href="{% url 'panda1' %}">Panda1</a>
+        <div class="dropdown-divider"></div>
+				<a class="dropdown-item" href="{% url 'scannetwork' %}">Scan Network</a>
+        <div class="dropdown-divider"></div>
+				<a class="dropdown-item" href="{% url 'panda11' %}">Panda 11</a>
+        <div class="dropdown-divider"></div>
+				<a class="dropdown-item" href="{% url 'album1' %}">Album Agences</a>
+
+	
+			  </div>
+			</li>
+		  </ul>
+
+    </div>
+
+
+    <!-- Authentification-->
+    <div class="collapse navbar-collapse" id="mainMenu">
+      {%if user.is_authenticated%}
+		  <ul class="navbar-nav ml-auto">
+			<li class="nav-item dropdown">
+			  <a class="nav-link dropdown-toggle" href="#" id="userMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+			  Welcome  <span class="user-log">{{ user.username }}</span> 
+			  </a>
+
+        <div class="col-ms-6">
+          <img    class="rounded-circle"   src="{{user.user_profile.avatar.url}}" width="70" height="70"   />
+        </div>
+
+			  <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userMenu">
+				<a class="dropdown-item" href="{% url 'my_account'%}">Mon compte</a>
+        <div class="dropdown-divider"></div>
+
+				<a class="dropdown-item" href="{% url 'modProfile' %}">Mon Profile</a>
+        <div class="dropdown-divider"></div>
+
+				<a class="dropdown-item" href="{% url 'password_change'%}">Change password</a>
+
+				<div class="dropdown-divider"></div>
+				<a class="dropdown-item" href="{% url 'logout' %}">Log out</a>
+        <div class="dropdown-divider"></div>
+
+				<a class="dropdown-item" href="{% url 'listUser' %}">Liste User out</a>
+			  </div>  
+
+			</li>
+		  </ul>
+        {%else%}
+
+
+			<form class="form-inline ml-auto">
+			<a href="{%url 'login'%}" class="btn btn-outline-secondary">login</a>
+			<a href="{%url 'signup'%}" class="btn btn-primary ml-2">Signup</a>
+			</form>
+				{%endif%}
+    </div>
+
+</div>
+</nav>
+ 

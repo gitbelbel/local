@@ -1,0 +1,26 @@
+{% extends 'nav/main.html' %}
+{% block content %}
+
+{{ valide }}
+<!-- TITRE -->
+  <div class="row text text-primary" >
+    Sign up:
+  </div>
+
+<hr>
+
+<!-- DEBUT CONTAINER PPAL -->
+<div class="container-xl" >
+  <div class="col-sm-6"  > 
+    <form action="" method="POST">
+        {% csrf_token %}
+        {% include 'includes/forms.html' %}
+        <br>
+        <button type="submit" class="btn btn-primary">Ajouter</button>
+    </form>
+  </div>  
+  </div>
+
+{% endblock %}
+
+<!-- include 'includes/forms.html' -->

@@ -1,0 +1,27 @@
+{% extends 'nav/main.html' %}
+
+{% block content %}
+
+
+<!-- TITRE -->
+<div class="row">
+    <h3 class="text text-primary">Modifier un article pour l'agence: {{my_agence}} </h3>
+</div>
+<hr>
+
+<!-- DEBUT CONTAINER PPAL -->
+<div class="container-xl">
+  
+  <div class="col-sm-6"  > 
+
+    <form action="" method="POST" enctype="multipart/form-data" >
+        {% csrf_token %}
+        {{form_equipement.as_p}} 
+        <br>
+
+        <button type="submit" class="btn btn-primary">Ajouter</button>
+    </form>
+  </div>
+    </div>
+
+{% endblock %}

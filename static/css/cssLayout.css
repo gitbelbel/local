@@ -1,0 +1,95 @@
+
+#profil22 {
+    position: relative;
+    /*background-color: #036fab;*/
+    background-color: #036fab;
+    color: navy;
+    padding: 0px;
+}
+
+#top {
+    position: relative;
+    color: white;
+    padding: 5px;
+    background: #EAE;
+
+}
+
+#top222 {
+    position: relative;
+    /*background-color: #036fab;*/
+    background-color: #036f00;
+    color: white;
+    padding: 4px;
+    /*margin: 0px 0px 0px 0px;*/
+}
+
+
+#left {
+    float: left;
+    background-color: #ece3a5;
+    padding: 5px;
+    width: 150px;
+}
+
+#right {
+    float: right;
+    background-color: #ece3a5;
+    padding: 5px;
+    width: 150px;
+}
+
+.center_content {
+    position: relative;
+    background-color: #dddddd;
+    padding: 5px;
+}
+
+.left_content {
+    background-color: #dddddd;
+    padding: 5px;
+    margin-left: 170px;
+}
+
+.right_content {
+    background-color: #dddddd;
+    padding: 5px;
+    margin: 0px 170px 0px 170px;
+}
+
+#top a:link, #top a:visited {
+    color: white;
+    font-weight : bold;
+    text-decoration: none;
+}
+
+#top a:link:hover, #top a:visited:hover  {
+    color: black;
+    font-weight : bold;
+    text-decoration : underline;
+}
+.bottom{
+    position: relative;
+    background-color: #c2dfef;
+    padding: 5px;
+    margin: 10px 0px 0px 0px;
+}
+
+
+/* ___________________ */
+
+.ui-panel{
+    padding: 0px !important;
+}
+
+.ui-panel-content{
+    padding: 0px !important;
+}
+
+.ui-menu {
+    padding: 0px;
+}
+
+
+
+/* ___________________ */

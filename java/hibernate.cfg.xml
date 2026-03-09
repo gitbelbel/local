@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC "-//Hibernate/Hibernate Configuration DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+  <session-factory name="sessionFacto">
+      
+    <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>
+    <property name="hibernate.connection.driver_class">com.mysql.jdbc.Driver</property>
+    <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/sup1?zeroDateTimeBehavior=convertToNull</property>
+    <property name="hibernate.connection.username">root</property>
+    <property name="hibernate.default_catalog">sup1</property>
+    
+    <mapping class="bel.jpa.Groupements"/>
+    <mapping class="bel.jpa.Users"/>
+    <mapping class="bel.jpa.Poles"/>
+    <mapping class="bel.jpa.Mois"/>
+    <mapping class="bel.jpa.Liaisons"/>
+    <mapping class="bel.jpa.Statutagences"/>
+    <mapping class="bel.jpa.Agences"/>
+    <mapping class="bel.jpa.Connexions"/>
+    <mapping class="bel.jpa.Typemats"/>
+    <mapping class="bel.jpa.AgenceDeploims"/>
+    <mapping class="bel.jpa.Alphabets"/>
+    <mapping class="bel.jpa.Tels"/>
+    <mapping class="bel.jpa.Etabs"/>
+    <mapping class="bel.jpa.TableParams"/>
+    <mapping class="bel.jpa.TypeCols"/>
+    <mapping class="bel.jpa.Nds"/>
+    <mapping class="bel.jpa.Equipements"/>
+    <mapping class="bel.jpa.Groupes"/>
+    <mapping class="bel.jpa.IpStations"/>
+    <mapping class="bel.jpa.Regions"/>
+    <mapping class="bel.jpa.Articles"/>
+    <mapping class="bel.jpa.Axes"/>
+    <mapping class="bel.jpa.Drs"/>
+    <mapping class="bel.jpa.Instances"/>
+    <mapping class="bel.jpa.Deploiements"/>
+    <mapping class="bel.jpa.Categs"/>
+    <mapping class="bel.jpa.Typetels"/>
+    <mapping class="bel.jpa.Sfamilles"/>
+    <mapping class="bel.jpa.Provinces"/>
+  </session-factory>
+</hibernate-configuration>

@@ -1,0 +1,21 @@
+{% extends 'nav/main.html' %}
+{% block content %}
+
+<!-- TITRE -->
+<h2 class="text text-danger"> Ajouter une Agence: </h2> 
+<hr>
+
+<!-- DEBUT CONTAINER PPAL -->
+<div class="container  border border-grey">
+
+    <form action="" method="POST">
+        {% csrf_token %}
+        {% include 'includes/forms.html' %}
+        <hr>
+        <button type="submit" class="btn btn-primary">Ajouter</button>
+    </form>
+
+  </div>
+
+{% endblock %}
+

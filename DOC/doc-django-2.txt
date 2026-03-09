@@ -1,0 +1,107 @@
+try:
+    obj = Model.objects.get(field=value)
+    obj.field = new_value
+    obj.save()
+except Model.DoesNotExist:
+    obj = Model.objects.create(field=new_value)
+# do something else with obj if need be
+
+
+    <form action="{% url 'create_attendance' %}" method="post">
+        {% csrf_token %}
+        <div class="table-responsive fixed-length">
+                <table id = "userTable" class="table table-striped table-hover table-sm table-bordered">
+                        <tbody>
+                        {% for user in users %}
+                                <tr>
+                                        <td> {{ user }}
+                                        <td>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name={{user.id}} id="radio" value="Aanwezig">
+                                                <label class="form-check-label" for="flexRadioDefault1">
+                                                    Aanwezig
+                                                </label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name={{user.id}} id="radio" value="Afwezig">
+                                                <label class="form-check-label" for="flexRadioDefault2">
+                                                    Afwezig
+                                                </label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name={{user.id}} id="radio" value="Geoorloofd afwezig">
+                                                <label class="form-check-label" for="flexRadioDefault2">
+                                                   Geoorloofd afwezig
+                                                </label>
+                                            </div>
+                                        </td>
+                                </tr>
+                        {% endfor %}
+                        </tbody>
+                </table>
+        </div>
+    </form>
+<br>
+<button class='btn btn-primary active' type="submit"> Update Peloton </button>
+
+
+from django import urls
+from django.urls import path
+from django.urls.conf import include, re_path
+from . import views
+urlpatterns = [
+    re_path(r'ajax/get_search_result', views.search, name="search")
+]
+
+
+
+
+*****************
+<form method="post" class="form-group">
+    {% csrf_token %}
+    <div class="form-group col-md-12 mb-3">
+        <label for="{{ form.owner_name.label }}">{{ form.owner_name.label }}</label>
+        <input type="text" class="form-control" id="{{ form.owner_name.auto_id }}" name="{{ form.owner_name.name }}">
+    </div>
+
+    <div class="form-group col-md-12 mb-3">
+        <label for="{{ form.car_type.label }}">{{ form.car_type.label }}</label>
+        <select id="{{ form.car_type.auto_id }}" name="{{ form.car_type.name }}">
+        {% for value, label in form.fields.car_type.choices %}
+            <option value="{{ value }}"{% if form.car_type.value == value %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+        </select>
+    </div>
+  <hr class="mb-4">
+  <button type="submit" class="btn btn-secondary btn-lg btn-block">Submit New Car</button>
+</form>
+
+
+
+# post.forms.py
+from django import forms
+from django.utils import timezone
+
+class PostForm(forms.ModelForm):
+    class Meta:
+        model = Post
+        fields = [
+            "user",
+            "title",
+            "media",
+            "slug",
+            "body",
+            "publish_date"
+        ]
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        unused_files = FileItem.objects.filter(post__isnull=True)
+        instance = kwargs.get("instance")
+        if instance:
+            if instance.media:
+                # if we're using this form to edit a post instance, we'll do this
+                current_file = File.objects.filter(pk=instance.media.pk) 
+                unused_files = ( unused_files | current_file ) # combine querysets
+        self.fields['media'].queryset  = unused_files
+        # pre-fill the timezone for good measure
+        self.fields['publish_date'].initial = timezone.now()

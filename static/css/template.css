@@ -1,0 +1,460 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #3a4f54;
+    /*background-color: #dfecf1;*/
+    background-color: #EAEAEA;
+    font-size: small;
+
+}
+
+
+a{
+    text-decoration:none;
+    font-size: 12px;
+    font-family:Tahoma, Geneva, sans-serif;
+}
+a:hover {
+    background: #F60;
+    color:#FFF;
+}
+/* FIN BODY */
+
+
+/* DEBUT MENU _ PROFIL */
+#menu_profil{
+    /*position:relative;*/
+    background: #000;
+    color:  #ffffff;
+    text-align:  left;
+    border-radius: 5px;
+
+}
+/* FIN MENU _ PROFIL */
+#profil {
+    position: relative;
+    /*background-color: #036fab; #036fab*/
+    background-color: #FFF;
+    color: navy;
+    padding: 0px;
+    height: 15px;
+}
+
+/* DEBUT MENU HORIZENTAL*/
+
+#menu_h{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    background: #000;
+    z-index:100;
+}
+
+.div_menu_h{
+    padding:2px;
+    color: #FFF;
+    float: left ;
+    font-family: Tahoma, Geneva, sans-serif;
+    font-size:8px;
+    clear: both;
+}
+
+.active_menu_h{
+    background: #EAEAEA;
+    color: #333;
+}
+
+.contenu_menu_v{
+    position:absolute;
+    float:left;
+    clear:right;
+    display:none;
+    background: #EAEAEA;
+    padding:1px;
+    text-align:left;
+    margin-top:0px;
+    margin-left:0px;
+    z-index: 100;
+}
+
+.contenu_menu_v222 a {
+    color:#FFF;
+}
+
+.div_menu_v{
+    padding:2px;
+    margin:0px;
+}
+
+.active_menu_v{
+    display: block;
+    border: solid 1px  ;
+}
+
+.active_menu_v a{
+    color: #333;
+    font-size:11px;
+    font-family: Verdana, Geneva, sans-serif;
+    padding-left:3px;
+    padding-right:3px;
+}
+
+.active_menu_v a:hover{
+    background: #333 ;
+    color: #FFF;
+    padding:3px;
+    font-size:11px;
+    text-decoration:none;
+}
+/* FIN MENU HORIZENTAL*/
+
+
+/* DEBUT ENTETE */
+#entete{
+    position:relative;
+    margin:auto;
+    height: 90px;
+    padding:5px;
+    /*background-color: #036fab;*/
+    /* background: #69c;*/
+    /* background: -webkit-linear-gradient(top, #ffffff, #D5DFE5);}*/
+    background: -webkit-linear-gradient(top, #ffffff, #69c);}
+/* FIN ENTETE */
+
+
+/* DEBUT MENU IMAGE HAUT */
+#menu_image{
+    position: absolute;
+    right: 5px;
+    top:3px;
+    height: 20px;
+    z-index:50;
+    padding: 5px;
+    float: left;
+    /*
+    border:1px solid #F60;
+    background: #FFC;
+    */
+}
+/* FIN MENU IMAGE HAUT */
+
+/* DEBUT MENU IMAGE ADMIN */
+#menu_image_admin{
+    position: absolute;
+    right: 325px;
+    bottom:0px;
+    font-size:9px;
+    border-radius: 8px;
+    padding: 0px;
+    background: blue;
+
+
+}
+/* FIN MENU IMAGE ADMIN */
+
+
+.div_menu_image{
+    float: right;
+    padding-right:5px;
+}
+/* FIN MENU IMAGE */
+
+
+
+/* DEBUT LOGO */
+#logo {
+    position:  relative;
+    width: 48px;
+    height:48px;
+    left: 5px;
+    top: 15px;
+}
+#titre_application {
+    position: absolute;
+    top:0px;
+    left:60px;
+    font-family: cursive;
+}
+#titre_application a{
+    font-family: cursive;
+    font-weight:bolder;
+    font-size: 50px;
+    color: #FFF;
+}
+#titre_application a:hover{
+    color:#F60;
+    background: #69c;
+    font-style: italic;
+}
+
+#slogan {
+    position: absolute;
+    top: 60px;
+    left: 60px;
+    font-family:Verdana, Geneva, sans-serif  ;
+    font-weight:bold;
+    font-size: 10px;
+    color: #FFF;
+}
+
+div.art-logo{
+    position: absolute;
+    width: 280px;
+    left: 107px;
+    top: 6px;
+}
+
+h1.art-logo-name{
+    display: block;
+    text-align: left;
+}
+
+h1.art-logo-name, h1.art-logo-name a, h1.art-logo-name a:link, h1.art-logo-name a:visited, h1.art-logo-name a:hover {
+    font-family:Verdana, Geneva, sans-serif  ;
+    font-size: 30px;
+    text-decoration: none;
+    padding: 0;
+    margin: 0;
+    color: #FFC;
+}
+
+h2.art-logo-text,
+h2.art-logo-text a,
+h2.art-logo-text a:link,
+h2.art-logo-text a:visited,
+h2.art-logo-text a:hover
+{
+    font-family: Tahoma, Arial, Helvetica, Sans-Serif;
+    font-size: 12px;
+    padding: 0;
+    margin: 0;
+    color: #FFF;
+}
+
+h2.art-logo-text
+{
+    display: block;
+    text-align: left;
+}
+/* FIN LOGO */
+
+
+/* DEBUT TITRE LOGO */
+#titre_logo {
+    position:  absolute;
+    left: 60px;
+    top: 1px;
+    color: #FF0000;
+}
+/* FIN TITRE LOGO */
+
+/* DEBUT MENU HORIZ */
+.menu_horiz{
+    position: absolute;
+    bottom:0px;
+    left:0px;
+    font-size:9px;
+    border-radius: 8px;
+    padding: 0px;
+    background: blue;
+
+}
+#menu_horiz{
+    position: absolute;
+    bottom:-5px;
+    left:5px;
+    font-size:11px;
+    border-radius: 8px;
+    box-shadow: 0px 7px 10px;
+
+}
+#menu_horiz a{
+    color: #045491;
+    font-size:12px;
+    text-decoration:none;
+    padding: 1px;
+
+}
+#menu_horiz a:hover{
+    text-decoration:underline;
+    background: #F99 ;
+    color: #ffffff;
+    background: #192839;
+    padding-bottom: 3px;
+    padding-top: 3px;
+}
+/* FIN MENU HORIZ */
+
+
+
+/* DEBUT MENU HORIZ */
+#menu_horiz_securise{
+    position: absolute;
+    bottom:30px;
+    left:0px;
+    font-size:11px;
+    z-index:50;
+}
+#menu_horiz_securise a{
+    color: #009999;
+    background:  #EAEAEA;
+    font-size:12px;
+    text-decoration:none;
+    padding: 1px;
+
+}
+#menu_horiz_securise a:hover{
+    text-decoration:underline;
+    color: #ffffff;
+    background: #045491;
+    padding-bottom: 3px;
+    padding-top: 3px;
+}
+/* FIN MENU HORIZ */
+
+
+/* DEBUT MENU AGENCES */
+.agence{
+    position: absolute;
+    bottom:0px;
+    right: 0px;
+    font-size:11px;
+}
+
+/* FIN MENU AGENCES */
+
+/* DEBUT MENU CLASSES */
+#menu_classe{
+    position: absolute;
+    bottom: 0;
+    right:0px;
+    font-size:11px;
+    z-index:50;
+}
+/* FIN MENU CLASSES */
+
+/* DEBUT MENU CLASSES */
+#menu_alphabet{
+    position: absolute;
+    top:55px;
+    left:300px;
+    font-size:11px;
+    z-index:50;
+}
+/* FIN MENU CLASSES */
+
+
+/* DEBUT CONTENEUR GLOBAL */
+#conteneur_globale{
+    overflow:auto;
+    width:95%;
+    margin:auto;
+    margin-top:5px;
+    margin-bottom:1px;
+    padding:5px;
+    z-index:0;border: 1px #F60 dotted;
+
+
+}
+/* FIN CONTENEUR GLOBAL */
+
+/* DEBUT CONTENEUR CENTRAL DES DONNEES */
+#conteneur_central{
+    overflow:auto;
+    margin:auto;
+    padding:5px;
+    border-radius: 3px;
+    margin-top: 1px;
+    background: #09F;
+}
+/* FIN CONTENEUR CENTRAL DES DONNEES */
+
+
+
+/* DEBUT CONTENEUR DES DONNEES */
+#contenu_donnee{
+    margin:auto;
+    border-radius: 8px;
+    padding: 8px 8px 20px 8px;
+    overflow:auto;
+    box-shadow: 0px 7px 10px;
+    background:  #999;
+}
+/* FIN CONTENEUR DES DONNEES */
+
+
+
+
+
+
+
+
+/* DEBUT CONTENEUR MENU FOOTER   */
+#conteneur_menu_footer {
+    margin-top: 3px;
+    background: #CCC;
+    padding:5px;
+    border-radius: 3px;
+    width: 90%;
+    margin: auto;
+}
+/* FIN CONTENEUR MENU FOOTER   */
+.div_conteneur_menu_footer {
+    width: 100%;
+    background: #CCC;
+    overflow:auto;
+    margin: 2px;
+}
+
+.div_menu_h_footer {
+    clear: right;
+    float: left;
+    background:  #FFC;
+    color:   #F60;
+    margin-right: 5px;
+}
+
+.div_menu_2_footer {
+    clear: right;
+    float: left;
+    margin-right: 5px;
+}
+
+/* DEBUT FOOTER MENU */
+#footer_menu {
+    margin:auto;
+    background: #CCC;
+    border-radius: 3px;
+}
+#footer_menu a{
+    color: #333;
+    font-family:Verdana, Geneva, sans-serif;
+    padding:2px;
+    font-size:11px;
+}
+#footer_menu a:hover{
+    background: #09F ;
+    color:#FFF;
+    font-size:11px;
+    padding:2px;
+}
+/* FIN FOOTER MENU */
+
+/* DEBUT FOOTER */
+#footer {
+    margin:auto;
+    margin-top:3px;
+    background: #000 ;
+    color: #CCC;
+    font-size:10px;
+    text-align: center;
+    padding: 3px;
+    width: 100%;
+}
+#footer a{
+    color:  #6FF;
+    font-family:Verdana, Geneva, sans-serif;
+    padding:2px;
+    font-size:11px;
+}
+/* FIN FOOTER MENU */

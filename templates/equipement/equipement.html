@@ -1,0 +1,89 @@
+{% extends 'nav/main.html' %}
+{% block content %}
+{% load static %}
+
+<br>
+<div class="row">
+
+  <div class="col-sm-6">
+      <h3 class="text text-primary">{{nb_equipement}} Equipements de l'agence: {{agence_x}}  </h3>
+  </div>
+
+  <div class="col-sm-4">
+    <form class="form-inline my-2 my-lg-0" method="GET">
+        {{ searchFilter2.form }}
+        <button class="btn btn-outline-success my-2 my-sm-0" type="submit">Chercher</button>
+  </form>
+  </div>
+
+  <div class="col-sm-2" >
+    <a href="{% url 'addEquipement' agence_id %}"><i class="fa fa-plus-square" aria-hidden="false" title="Ajout"></i> </a>
+  </div> 
+  
+  </div>
+<hr>
+
+
+<!-- DEBUT CONTAINER PPAL -->
+<div class="container-xl" style="background-color: rgba(243, 243, 239, 0.267);">
+
+<table class="table table-striped table-bordered table-hover" >
+                <thead class="thead-inverse"  >
+                 <tr>
+                        <th>N°</th>
+                        <th>Det</th>
+                        <th>PHOTO</th>
+                        <th>SOUS FAMILLE</th>
+                        <th>MARQUE</th>
+                        <th>MODELE</th>                        
+                        <th>CAB</th>
+                        <th>NSERIE</th>
+
+                        <th>Edit</th>
+                        <th>Delete</th>
+                     <th>Tranfsert</th>
+                    </tr>
+				</thead>
+
+            <tbody>
+            {% for equipement in equipement %}
+            {% if  equipement.deleted == 1 %}
+               <tr class="border border-danger">
+             {% else %}
+             <tr>
+             {% endif %}   
+                    <td>{{ forloop.counter }}</td>
+                    <td><a href="{% url 'detEquipement' equipement.id %}"><i class="fas fa-align-justify"></i></a> </a></td>
+                    
+                    <td>  <img class="bt_photo"  src=" {% static 'images/photo_materiel/' %}{{equipement.article.lienphoto }} "  class="bt_photo" height="30px" width="30px">  </td>
+                   
+                    <td>{{equipement.article.sfamille.name}}</td>
+                    <td>{{equipement.article.marque}}</td>
+                    <td>{{equipement.article.modele}}</td>
+
+                    <td>  {{equipement.cab}} </td>
+                    <td>  {{equipement.nserie}}  </td>
+
+                  <td><a href="{% url 'modEquipement' equipement.id      %}"><i class="fas fa-edit"></i></a></td>
+
+                  <td><a href="{% url 'supEquipement' equipement.id      %}"><i class="fas fa-trash-alt" onclick="if (!confirm('Conformer cette suppression?')) { return false;}"></i></a></td>
+                  <td><a href="{% url 'transfertEquipement' equipement.id %}"><i class="fa fa-exchange" aria-hidden="true"></i></a></td>
+                </tr>
+            {% endfor  %}
+            </tbody>
+         </table>
+
+<!-- FIN CONTAINER PPAL -->
+</div>
+
+
+
+
+
+<div class="div_photo_article" id="div_photo_article" style="display: none; background-color: aquamarine;">
+  <img id="photo_article"  class="div_photo_article" src=" {% static 'images/book.png' %}" width="150" height="150"   />
+</div>
+
+
+{% endblock %}
+

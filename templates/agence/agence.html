@@ -1,0 +1,54 @@
+{% load django_bootstrap5 %}
+{% extends 'nav/main.html' %} 
+
+
+{% block content %}
+
+<h1 class="bg-light">{titre}} :{{ nb_agence}}  "-" {{ etab_x}} ------ {titre}} - </h1>
+
+<!-- DEBUT CONTAINER PPAL -->
+<div class="container ppal-container">
+   <!--  CONTENU  -->
+ 
+<div class="row table-content">
+<table class="table table-striped table-bordered table-hover">
+   <thead class="thead-light">
+    <tr>
+      <th scope="col">ID</th>
+      <th scope="col">CODE AGENCE</th>
+      <th scope="col">AGENCE</th>
+      <th scope="col">ADRESSE IP</th>
+       <th scope="col">Actions</th>
+      <th>Mod</th>
+      <th>Sup</th>
+    </tr>
+  </thead>
+  <tbody>
+
+
+    {% for agence in my_agence %}
+    <tr>
+      <td>{{ forloop.counter }}</td>
+
+      <td class="bg-primary11">{{agence.codeagence}}</td>
+      <td class="bg-primary11">{{agence.name}}</td>
+      <td class="bg-primary11">{{agence.ip}}</td>
+      <td><a href="{% url 'equipement' agence.id %}" >Equipements </a>   </td>
+
+      <td><a href="editInstance/653"><i class="fas fa-edit"></i></a></td>
+      <td><a href="deleteInstance/653"><i class="fas fa-trash-alt"></i></a></td>
+    </tr>
+    {% endfor  %}
+
+  </tbody>
+</table>
+</div>
+
+</div>
+
+
+
+
+
+
+{% endblock %}

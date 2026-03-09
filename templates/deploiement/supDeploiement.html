@@ -1,0 +1,40 @@
+
+{% extends 'nav/main.html' %}
+
+
+{% block content %}
+
+
+<h1>Modifier un déploiement:</h1>
+
+<hr>
+
+<div class="card"  > 
+    <div class="card-body">
+    
+
+      <div>
+
+
+        {{my_dep.name}}: <br>
+        {{my_dep.datedep}} <br>
+        {{my_dep.nouveaute}} <br>
+        {{my_dep.nb_agence}} <br>
+
+      </div>
+
+  
+
+    <form action="" method="POST">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-primary">Supprimer</button>
+      <button type="submit" class="btn btn-primary">Annuler</button>
+    </form>
+
+    </div>
+  </div>
+
+
+
+{% endblock %}
+

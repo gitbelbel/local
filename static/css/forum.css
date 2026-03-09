@@ -1,0 +1,44 @@
+@charset "utf-8";
+/* CSS Document */
+
+.titre_typeform {
+    color: #234000;
+}
+.span_titre_typeform {
+    background: #09F;color: #FFF;
+}
+
+
+.titre_formupri {
+    color: #200086;
+}
+.span_titre_formupri {
+    background: #699;
+    color: #FFF;
+}
+
+.titre_formusec {
+    color: #200006;
+}
+.span_titre_formusec {
+    background: #F60;
+    color: #FFF;
+}
+
+.sujet{
+    font-size:80%;
+}
+.sujet a{
+    font-size:130%!important;
+    color: #006666;
+    background: #F60;
+}
+.sujet a:hover{
+    font-size:130%;
+    color: #CE0;
+    background: #A0E;
+}
+
+.detail_sujet {
+    color: #234386;
+}

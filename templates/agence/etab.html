@@ -1,0 +1,53 @@
+
+{% extends 'nav/main.html' %}
+{% block content %}
+
+<!-- TITRE -->
+<nav class="navbar navbar-expand-lg  navbar-light bg-info">
+   <div class="col-sm-2" style="background-color: rgba(187, 180, 180, 0);">
+      {{nb_etab}} Etablissements
+   </div>
+   <div class="col-sm-2" style="background-color: rgba(240, 245, 241, 0);">
+      <a href="/support/addInstance"><i class="fa fa-plus-square" aria-hidden="false" title="Ajout"></i> </a>
+      </div>     
+</nav>
+
+<hr>
+
+<!-- DEBUT CONTAINER PPAL -->
+<div class="container-xl" style="background-color: rgba(243, 243, 239, 0.267);">
+
+
+   <!--  CONTENU  -->
+	<table class="table table-striped table-hover table-bordered ">
+      <thead class="titre-entete-table">
+                 <tr>
+                        <th class="td-num-ordre">No</th>
+                        <th class="td-num-ordre">Etablissement</th>
+
+                        <th class="td-num-ordre">Modifier</th>
+                        <th class="td-num-ordre">Supprimer</th>
+                    </tr>
+				</thead>
+
+            <tbody>
+            {% for etab in myetab2 %}
+               <tr>
+                    <td class="td-num-ordre">{{ forloop.counter }}</td>
+                    <td><a href="../agence/{{etab.id}}"> {{etab.name}} </a>   </td>
+
+                    <td class="td-num-ordre"><a href="editInstance/654"><i class="fas fa-edit"></i></a></td>
+                    <td class="td-num-ordre"><a href="deleteInstance/654"><i class="fas fa-trash-alt"></i></a></td>
+                    </tr>
+            {% endfor  %}
+            </tbody>
+   </table>
+
+
+<!-- FIN CONTAINER PPAL -->
+</div>
+
+
+
+{% endblock %}
+

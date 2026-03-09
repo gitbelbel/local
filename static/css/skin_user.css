@@ -1,0 +1,39 @@
+
+.ui-menubar {
+    background-color: #FFC;
+    color: #C00;
+    padding: 3px;
+}
+
+.ui-menu-list {
+    background-color: #282;
+    color: #CAD6E0;
+    padding: 0px;
+}
+.ui-menuitem {
+    background-color: #0FF;
+    color: #4f4f4f;
+    padding: 0px;
+}
+.ui-menuitem-link {
+    background-color: cornflowerblue;
+    color: sandybrown;
+    padding: 0px;
+}
+.ui-menuitem-text {
+    background-color: #CAD6E0;
+    color: #00C;
+    padding: 0px;
+}
+/* ___________________ */
+.ui-button-text {
+    background-color: #EAE;
+    color: #FF0000;
+    padding: 0px;
+}
+
+.ui-button {
+    background-color: palegoldenrod;
+    color: lightslategray;
+    padding: 0px;
+}

@@ -1,0 +1,95 @@
+{% extends 'nav/main.html' %}
+{% block content %}
+{% load static %}
+
+
+<script>  
+  document.getElementById("para").onclick = function() {
+  fun()  
+  };  
+  function fun() {  
+  document.getElementById("para").innerHTML = "Bienvenue dans la javaTpoint.com ";
+  document.getElementById("para").style.color = "bleu";
+  document.getElementById("para").style.backgroundColor = "jaune";
+  document.getElementById("para").style.fontSize = "25px";
+  document.getElementById("para").style.border = "4px rouge fixe";
+  }  
+</script>  
+   
+
+<script type="text/javascript">
+document.getElementById("#test").onclick = change_select_article2;
+
+// object.addEventListener("change", change_select_article2);
+document.getElementById("test").onclick = function(){
+  alert('SALAMMMMMMM')
+};
+
+// object.onchange = function(){myScript};
+
+ 
+
+function change_select_article(){
+  article_sel = $("#article_id option:selected").text();
+  articleId = $("#article_id option:selected").val();
+  url = '/photoArticle/' + articleId
+  fetch(url).then(response => response.text()).then(data => document.getElementById("div-photo-article").innerHTML=data);
+}
+
+
+function change_select_article2(){
+  // alert('SALAMMMMMMM')
+  article_sel = document.getElementById("#article_id option:selected").text();
+  articleId = document.getElementById("#id_article option:selected").val();
+  url = '/photoArticle/' + articleId
+  fetch(url).then(response => response.text()).then(data => document.getElementById("div-photo-article").innerHTML=data);
+}
+
+function load_home2222(){
+  fetch('/venues_location').then(response => response.text()).then(data => document.getElementsByClassName("div-photo-article").innerHTML=data);
+
+}
+
+
+</script>
+
+<div class="row">
+  <h3 class="text text-primary">Ajouter un article pour l'agence: {{my_agence}}</h3>
+</div>
+
+
+<!-- TITRE -->
+<hr>
+
+<!-- DEBUT CONTAINER PPAL -->
+<div class="container-xxl">
+
+ <div class="row">
+  <div class="col-sm-6"   > 
+      <form action="" method="POST" enctype="multipart/form-data" >
+          {% csrf_token %}
+
+          <select name="article" id="article_id" onchange="change_select_article()" >
+            {% for art in articles %}
+              <option  id="{{ art.name }}" value= "{{ art.id }}" >{{ art.sfamille.name }}-{{ art.name }}</option>
+            {% endfor %}
+          </select>        
+          <br>
+          {{form_equipement.as_p}} <br>
+
+          <button type="submit" class="btn btn-primary">Ajouter</button>
+      </form>
+  </div>
+
+
+  <div id="div-photo-article" class="col-sm-4" style="background-color: rgba(251, 252, 252, 0);" > 
+  </div>
+
+</div>
+
+</div> 
+
+{% endblock %}
+
+
+ 

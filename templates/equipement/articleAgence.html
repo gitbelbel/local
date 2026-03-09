@@ -1,0 +1,66 @@
+{% extends 'nav/main.html' %}
+{% block content %}
+{% load static %}
+
+<!-- TITRE -->
+<div>
+  <h3 class="text text-danger">  Agences ayant :   {{ article }}-- {{ nb_equipement }}</h3>
+</div>
+<hr>
+<div class="row">
+  <div class="col-sm-6">
+    <form class="form-inline my-2 my-lg-0" method="GET">
+      {{searchFilter.form}}
+       <button class="btn btn-outline-success my-2 my-sm-0" type="submit">Chercher</button>
+     </form>
+  </div>
+</div>
+
+<!-- DEBUT CONTAINER PPAL -->
+<div class="container-xl" style="background-color: rgba(243, 243, 239, 0.267);">
+
+<table class="table table-striped table-bordered table-hover" >
+                <thead class="thead-inverse" style="background-color: rgb(231, 122, 122);color: hsl(0, 20%, 95%);">
+                 <tr>
+                        <th>N°</th>
+                        <th>Agence</th> <th>Photo</th>
+                        <th>ARTICLE</th>
+                        <th>CAB</th>
+                        <th>NSERIE</th>
+                    </tr>
+				</thead>
+
+            <tbody>
+            {% for equipement in equipement %}
+            {% if  equipement.deleted == 1 %}
+               <tr class="bg-danger bg-opacity-50">
+             {% else %}
+             <tr>
+             {% endif %}   
+                    <td>{{ forloop.counter }}</td>
+                    <td>  <img class="bt_photo"  src=" {% static 'images/photo_materiel/' %}{{equipement.article.lienphoto }} "  class="bt_photo" height="30px" width="30px">  </td>
+                 
+                    <td>{{equipement.agence.name}}</td>
+                    <td>{{equipement.article.name}}</td>
+
+                    <td>  {{equipement.cab}} </td>
+                    <td>  {{equipement.nserie}}  </td>
+                </tr>
+            {% endfor  %}
+            </tbody>
+         </table>
+
+<!-- FIN CONTAINER PPAL -->
+</div>
+
+
+
+
+
+<div class="div_photo_article" id="div_photo_article" style="display: none; background-color: aquamarine;">
+  <img id="photo_article"  class="div_photo_article" src=" {% static 'images/book.png' %}" width="150" height="150"   />
+</div>
+
+
+{% endblock %}
+

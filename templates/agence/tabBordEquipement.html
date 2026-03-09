@@ -1,0 +1,22 @@
+{% extends 'nav/main.html' %} 
+{% block content %}
+
+<h1>Tableau de bord des equipements</h1>
+
+<!-- DEBUT CONTAINER PPAL -->
+
+
+<div class="row" style="background-color: rgb(166, 168, 247);">
+  <h3>Instances en cours : {{ instanceEncours}}</h3>
+</div>
+
+<div class="row" style="background-color: rgb(132, 148, 238);">
+  <h3>Déploiements en cours : {{ deploimEncours}}</h3>
+</div>
+
+<div class="row" style="background-color: rgb(104, 111, 246);">
+  <h3>agences fermées : {{ agenceFerme}}</h3>
+</div>
+
+
+{% endblock %}

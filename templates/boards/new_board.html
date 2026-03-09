@@ -1,0 +1,15 @@
+{% extends 'nav/main.html' %}
+{% block title %}Edit Post{% endblock %}
+
+{% block breadcrumb %}
+  <li class="breadcrumb-item"><a href="{% url 'home' %}">Boards</a></li>
+<li class="breadcrumb-item active"><span  class="titre_bc">Nouvelle discussion:</span></li>
+{% endblock %}
+
+{% block content %}
+  <form method="post" novalidate class="mb-4">
+    {% csrf_token %}
+    {% include 'includes/form_boards.html'%}
+    <button type="submit" class="btn btn-success">Save changes</button>
+  </form>
+{% endblock %}

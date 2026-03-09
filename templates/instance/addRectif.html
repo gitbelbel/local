@@ -1,0 +1,31 @@
+{% extends 'nav/main.html' %}
+{% block content %}
+
+
+<!-- TITRE -->
+<div>
+  <h3 class="text text-primary"> Ajouter une réctification:</h3>
+</div>
+<hr>
+
+<!-- DEBUT CONTAINER PPAL -->
+<div class="container-xl"  >
+  <div class="col-sm-6"   > 
+    <form action="" method="POST">
+        {% csrf_token %}
+        {% include 'includes/forms.html' %}
+
+        <div class ="form-group">
+          <label for="applique2">Applique:</label>
+          <input type= "checkbox" check name="applique2" value="0"    id="applique2" class="custom-control-input" >
+        </div>
+          <br>
+        <button type="submit" class="btn btn-primary">Ajouter</button>
+    </form>
+  </div>  
+  </div>
+
+
+
+{% endblock %}
+

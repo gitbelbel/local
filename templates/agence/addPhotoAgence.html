@@ -1,0 +1,29 @@
+{% extends 'nav/main.html' %}
+{% block content %}
+
+<!-- TITRE -->
+<h2 class="text text-danger"> Ajouter une photo agence: </h2> 
+<hr>
+
+<!-- DEBUT CONTAINER PPAL -->
+<div class="container  border border-grey">
+
+    <form action="" method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <div class ="form-group">
+          <label for="id_lienphoto">Lienphoto:</label>
+          <input   type="file" name="lienphoto" class="form-control"  accept="image/*" >
+        </div>
+  
+
+        <hr>
+        <button type="submit" class="btn btn-primary">Ajouter</button>
+    </form>
+
+  </div>
+
+
+{% endblock %}
+

@@ -1,0 +1,42 @@
+{% extends 'nav/main.html' %}
+{% block content %}
+{% load static %}
+
+
+
+
+<div class="row">
+  <h3 class="text text-primary">Transfert d'un equipement de: {{agence}} vers:</h3>
+</div>
+
+<!-- TITRE -->
+<hr>
+
+<!-- DEBUT CONTAINER PPAL -->
+<div class="container-xxl">
+
+ <div class="row">
+  <div class="col-sm-6"   > 
+      <form action="" method="POST" enctype="multipart/form-data" >
+          {% csrf_token %}
+
+          <select name="agence" id="agence_id"   >
+            {% for agence in agences %}
+              <option  id="{{ agence.name }}" value= "{{ agence.id }}" >{{ agence.name }}</option>
+            {% endfor %}
+          </select>        
+          <br>
+          {{form_equipement.as_p}} <br>
+
+          <button type="submit" class="btn btn-primary">Ajouter</button>
+      </form>
+  </div>
+
+</div>
+
+</div> 
+
+{% endblock %}
+
+
+ 

@@ -1,0 +1,76 @@
+
+{% extends 'nav/main.html' %}
+{% block content %}
+{% load static %}
+ 
+<!-- TITRE -->
+<br>
+
+<div class="row">
+
+<div class="col-sm-6">
+  <h1 class="text text-primary"> {{nb_article}} Articles:</h1>
+</div>
+
+<div class="col-sm-4">
+  <form class="form-inline my-2 my-lg-0" method="GET">
+    {{searchFilter.form}}
+      <button class="btn btn-outline-success my-2 my-sm-0" type="submit">Chercher</button>
+    </form>
+</div>
+
+<div class="col-sm-2" style="background-color: rgba(187, 180, 180, 0);">
+  <a href="{% url 'addArticle'  %}"><i class="fa fa-plus-square" aria-hidden="false" title="Ajout"></i> </a>
+</div>
+
+</div>
+
+<hr>
+
+<!-- DEBUT CONTAINER PPAL -->
+<div class="container-xl" >
+  <table class="table table-striped table-bordered table-hover">
+                <thead class="titre-entete-table">
+                 <tr>
+                        <th class="td-num-ordre">No</th>
+                        <th>Det</th>
+                        <th>Photo</th>                       
+                        <th>Sous famille</th>
+
+                        <th>Modele</th>
+                          <th>Marque</th>
+                          <th>Agences</th>
+
+                        <th>Edit</th>
+                        <th>Sup</th>
+                    </tr>
+				</thead>
+            <tbody>
+            {% for art in my_art %}
+               <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td><a href="{% url 'detArticle' art.id %}"><i class="fas fa-align-justify" ></i></a></td>
+
+                    <td> <img  class="bt_photo"  src="{{art.lienphoto.url}}" class="bt_photo" height="30px" width="30px"> </td>
+
+                    <td> {{art.sfamille.name}} </td>
+                    <td> {{art.modele}} </td>                    
+                    <td> {{art.marque}} </td>                    
+                    <td> <a href="{% url 'articleAgence' art.id %}" > Agences</td>                    
+
+
+                    <td><a href="{% url 'modArticle' art.id %}" ><i class="fas fa-edit"></i> </a>   </td>
+                    <td><a href="{% url 'supArticle' art.id %}" ><i class="fas fa-trash-alt"></i> </a>   </td>
+                    </tr>
+            {% endfor  %}
+            </tbody>
+</table>
+</div>
+
+
+<div class="div_photo_article" id="div_photo_article" style="display: none; background-color: aquamarine;">
+  <img id="photo_article"  class="div_photo_article" src=" {% static 'images/book.png' %}" width="150" height="150"   />
+</div>
+
+{% endblock %}
+

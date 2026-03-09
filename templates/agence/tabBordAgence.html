@@ -1,0 +1,199 @@
+{% extends 'nav/main.html' %} 
+{% block content %}
+
+<h3 class="text text-primary text-center1">Tableau de bord des agences:</h3>
+<hr>  
+<!-- DEBUT CONTAINER PPAL -->
+
+
+<div class="container">
+  <div class="row bg-danger1  ">
+  
+  <!-- # Agences par etab -->
+  <div class="col-sm-3 border border-primary border-5">
+      <h5 class="text text-primary text-center">Par Etablissement</h5>
+      <a href="{% url 'tbChartAgence' 'etab' %}"  >Chart</a>
+
+      <table class="table table-striped table-bordered table-hover">
+        <thead class="thead-inverse" style="background-color: rgb(135, 135, 135);color: aliceblue;">
+          <tr>
+        <th scope="col">Num</th>
+        <th scope="col">Type Agence</th>
+        <th scope="col">Nb</th>
+      </tr>
+    </thead>
+    <tbody>
+  
+      {% for item in agenceEtab %}
+      <tr>
+        <td class="text text-center fs-6">{{ forloop.counter }}</td>
+        <td><a href="{% url 'agenceTb' item.0 'etab' %}"  >{{item.1}}</a></td>
+        <td class="text text-center">{{item.2}}</td>
+      </tr>
+      {% endfor  %}
+  
+    </tbody>
+    </table>
+  
+  
+  </div>
+  <div class="col-sm-1 bg-warning1"></div>
+  
+  <!-- # Agences par Liaisons -->
+  <div class="col-sm-3  border border-danger border-5">
+      <h5 class="text text-primary text-center">Par Connexion</h5>
+      <a href="{% url 'tbChartAgence' 'liaison' %}"  >Chart</a>
+
+      <table class="table table-striped table-bordered table-hover">
+        <thead class="thead-inverse" style="background-color: rgb(135, 135, 135);color: aliceblue;">
+          <tr>
+        <th scope="col">Nb</th>
+        <th scope="col">Type de liaison</th>
+        <th scope="col">Nombre</th>
+      </tr>
+    </thead>
+    <tbody>
+  
+      {% for item in agenceLiaison %}
+      <tr>
+        <td class="text text-center fs-6">{{ forloop.counter }}</td>
+        <td><a href="{% url 'agenceTb' item.0 'liaison' %}"  >{{item.1}}</a></td>
+        <td class="text text-center">{{item.2}}</td>
+      </tr>
+      {% endfor  %}
+  
+    </tbody>
+    </table>
+  
+  </div>
+  
+  <div class="col-sm-1"></div>
+  <!-- # Agences par Statuagences -->
+  <div class="col-sm-3   border border-success border-5">
+    <h5 class="text text-primary text-center">Par Statut </h5>
+    <a href="{% url 'tbChartAgence' 'statutagence' %}"  >Chart</a>
+    <table class="table table-striped table-bordered table-hover">
+    <thead class="thead-inverse" style="background-color: rgb(135, 135, 135);color: aliceblue;">
+     <tr>
+       <th scope="col">Nb</th>
+       <th scope="col">Statut Agence</th>
+       <th scope="col">Nombre</th>
+     </tr>
+   </thead>
+   <tbody>
+  
+     {% for item in agenceStatuagence %}
+     <tr>
+      <td class="text text-center fs-6">{{ forloop.counter }}</td>
+      <td><a href="{% url 'agenceTb' item.0  'statutagence' %}"  >{{item.1}}</a></td>
+       <td class="text text-center">{{item.2}}</td>
+      </tr>
+     {% endfor  %}
+  
+   </tbody>
+  </table>
+  
+  </div>
+  
+  </div>
+  </div>
+
+
+  <hr>
+
+  <div class="container">
+    <div class="row bg-danger1  ">
+    
+    <!-- # Agences par Groupement -->
+    <div class="col-sm-3 border border-warning border-5">
+        <h5 class="text text-primary text-center">Par Groupement</h5>
+        <a href="{% url 'tbChartAgence' 'groupement' %}"  >Chart</a>
+        <table class="table table-striped table-bordered table-hover">
+          <thead class="thead-inverse" style="background-color: rgb(135, 135, 135);color: aliceblue;">
+            <tr>
+          <th scope="col">Num</th>
+          <th scope="col">Type Agence</th>
+          <th scope="col">Nb</th>
+        </tr>
+      </thead>
+      <tbody>
+    
+        {% for item in agenceGroupement %}
+        <tr>
+          <td class="text text-center fs-6">{{ forloop.counter }}</td>
+          <td><a href="{% url 'agenceTb' item.0 'groupement' %}"  >{{item.1}}</a></td>
+          <td class="text text-center">{{item.2}}</td>
+        </tr>
+        {% endfor  %}
+    
+      </tbody>
+      </table>
+    
+    
+    </div>
+    <div class="col-sm-1 bg-warning1"></div>
+    
+    <!-- # Agences par Province -->
+    <div class="col-sm-3  border border-danger">
+        <h5 class="text text-primary text-center">Par Province </h5>
+        <a href="{% url 'tbChartAgence' 'province' %}"  >Chart</a>
+        <table class="table table-striped table-bordered table-hover">
+          <thead class="thead-inverse" style="background-color: rgb(135, 135, 135);color: aliceblue;">
+            <tr>
+          <th scope="col">Nb</th>
+          <th scope="col">Type de liaison</th>
+          <th scope="col">Nombre</th>
+        </tr>
+      </thead>
+      <tbody>
+    
+        {% for item in agenceProvince %}
+        <tr>
+          <td class="text text-center fs-6">{{ forloop.counter }}</td>
+          <td><a href="{% url 'agenceTb' item.0  'province' %}"  >{{item.1}}</a></td>
+          <td class="text text-center">{{item.2}}</td>
+        </tr>
+        {% endfor  %}
+    
+      </tbody>
+      </table>
+    
+    </div>
+    
+    <div class="col-sm-1"></div>
+    <!-- # Agences par Axe -->
+    <div class="col-sm-3   border border-success">
+      <h5 class="text text-primary text-center">Par Axe </h5>
+      <a href="{% url 'tbChartAgence' 'axe' %}"  >Chart</a>
+      <table class="table table-striped table-bordered table-hover">
+      <thead class="thead-inverse" style="background-color: rgb(135, 135, 135);color: aliceblue;">
+       <tr>
+         <th scope="col">Nb</th>
+         <th scope="col">Statut Agence</th>
+         <th scope="col">Nombre</th>
+       </tr>
+     </thead>
+     <tbody>
+    
+       {% for item in agenceAxe %}
+       <tr>
+        <td class="text text-center fs-6">{{ forloop.counter }}</td>
+         <td><a href="{% url 'agenceTb' item.0 'axe' %}"  >{{item.1}}</a></td>
+         <td class="text text-center">{{item.2}}</td>
+        </tr>
+       {% endfor  %}
+    
+     </tbody>
+    </table>
+    
+    </div>
+    
+    </div>
+    </div>
+      
+
+
+
+
+
+{% endblock %}

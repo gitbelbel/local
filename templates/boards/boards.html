@@ -1,0 +1,56 @@
+{% extends 'nav/main.html' %}
+
+{%block title%}Boards {%endblock%}
+
+{% block breadcrumb %}
+    <li class="breadcrumb-item active">Discussions</li>
+{%endblock%}
+
+{% block content %}
+<br>    
+<div class="mb-4">
+    <a href="{% url 'new_board' %}" class="btn btn-primary">Nouvelle discussion</a>
+</div>
+
+<table class="table">
+    <thead class="thead-dark">
+    <tr>
+        <th>Discussions</th>
+        <th>Posts</th>
+        <th>Sujets</th>
+        <th>Dérnier Post</th>
+        <th>Edit</th>
+        <th>Delete</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for board in boards%}
+    <tr>
+        <td><a href="{% url 'board_topics' board.pk%}">{{board.name}}</a>
+        <small class="text-muted d-block">{{board.description}}</small>
+        </td>
+        <td>{{board.get_posts_count}}</td>
+        <td>{{board.topics.count}}</td>
+
+        <td>
+            {% with post=board.get_last_post%}
+
+                {%if post%}
+                     Par: {{post.created_by.username}} A: {{post.created_dt}}
+               {%else%}
+                         <small>No Posts</small>
+               {%endif%}
+
+            {%endwith%}
+
+        </td>
+              <td><a href="{% url 'home'  %}"><i class="fas fa-trash-alt" onclick="if (!confirm('Conformer cette suppression?')) { return false;}"></i></a></td>
+              <td><a href="{% url 'home'  %}"><i class="fas fa-share"></i></a></td>
+
+    </tr>
+    {%endfor%}
+
+    </tbody>
+</table>
+
+{%endblock%}

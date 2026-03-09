@@ -1,0 +1,41 @@
+{% extends 'nav/main.html' %}
+
+{%block title%}{{board.name}} {%endblock%}
+{% block breadcrumb %}
+   <li class="breadcrumb-item "><a href="{% url 'boards' %}">Discussions</a></li>
+   <li class="breadcrumb-item active">{{board.name}}</li>
+
+{%endblock%}
+
+
+{% block content %}
+<div class="mb-4">
+    <a href="{% url 'new_topic' board.pk %}" class="btn btn-primary">Nouveau Sujet</a>
+</div>
+
+
+<table class="table">
+    <thead class="thead-dark">
+    <tr>
+        <th>Sujet</th>
+        <th>Créé par</th>
+        <th>Posts</th>
+        <th>Vues</th>
+        <th>Date création</th>
+    </tr>
+    </thead>
+    <tbody>
+    {%for topic in topics %}
+    <tr>
+        <td><a href ="{% url 'topic_posts' board.pk topic.pk %}">{{ topic.subject}}</a></td>
+        <td>{{ topic.created_by.username}}</td>
+        <td>{{ topic.comments}}</td>
+        <td>0</td>
+        <td>{{ topic.created_dt}}</td>
+
+    </tr>
+    {%endfor%}
+
+    </tbody>
+</table>
+{% endblock %}

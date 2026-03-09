@@ -1,0 +1,78 @@
+{% extends 'nav/main.html' %}
+
+
+{% block content %}
+
+
+
+<p>{{ username }}</p>
+<p> {{ password }}</p>
+
+<p> {{ user }}</p>
+<html>
+
+    <head  >
+		<meta charset="UTF-8" />
+        <title>Sistema de Control de ASP | Centros</title>
+    </head>
+<body>
+
+<div class="row navbar-content">  
+    div class="row navbar-content"
+</div>
+
+    <div class="starter-template" sec:authorize="false">
+        <h1>403 -Accès interdit </h1>
+        <div Accès interdit à cette page></div>
+    </div>
+<hr/>
+
+
+<div class="row">
+<div class="col-md-4" style="background-color: green;">
+
+</div>
+
+
+<div class="col-md-4">
+	<div class="jumbotron" style="text-align: center;">
+		<img src="images/javaee1.png" height="50" width="50"/>
+		<img src="images/springboot1.png"  height="50" width="50"/>
+		<img src="images/spring1.png"  height="50" width="50"/>
+		<img src="images/hibernate1.jpg"  height="50" width="50"/>
+		<img src="images/bootstrap1jpg.jpg"  height="50" width="50"/>
+		<img src="images/thymeleaf1.png"  height="50" width="50"/>
+	</div>
+</div>
+
+
+
+
+<div class="col-md-4" style="background-color: red;">
+
+</div>
+
+
+</div>
+
+
+ <hr/>
+
+ {{form_agence}}
+
+ 
+
+
+
+
+
+</body>
+</html>
+
+
+ <!--  FOTER  -->
+<div>
+</div>
+
+
+{% endblock %}
